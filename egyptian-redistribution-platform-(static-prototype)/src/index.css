@@ -1,0 +1,85 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  /* Industrial Luxury Palette */
+  --color-luxury-950: #030303; /* Obsidian */
+  --color-luxury-900: #0a0a0a;
+  --color-luxury-800: #121212;
+  --color-luxury-700: #1a1a1a;
+  --color-luxury-600: #262626;
+  --color-luxury-500: #404040;
+  --color-luxury-400: #525252;
+  --color-luxury-100: #f5f5f5; /* Off-white */
+
+  --color-vibrant-500: #eab308; /* Industrial Gold (Tailwind yellow-500) */
+  --color-vibrant-600: #ca8a04;
+  
+  --color-nature-950: #030303;
+  --color-nature-100: #f5f5f5;
+}
+
+@layer base {
+  body {
+    @apply bg-luxury-950 text-luxury-100 font-sans antialiased selection:bg-vibrant-500/30;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/[0.03] backdrop-blur-3xl border border-white/[0.05] shadow-[0_32px_64px_-12px_rgba(0,0,0,0.8)];
+  }
+  
+  .glass-panel {
+    @apply bg-white/[0.01] backdrop-blur-xl border border-white/[0.03];
+  }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-luxury-700/30 rounded-full hover:bg-luxury-700/50 transition-colors;
+}
+
+/* Eye-focus effect for search */
+.eye-search-shadow {
+  box-shadow: 0 0 20px rgba(234, 179, 8, 0.05);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.eye-search-shadow:focus-within {
+  box-shadow: 0 0 40px rgba(234, 179, 8, 0.15);
+  border-color: rgba(234, 179, 8, 0.3);
+}
+
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05);
+}
+
+.recharts-text {
+  fill: rgba(255, 255, 255, 0.3) !important;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.custom-popup .leaflet-popup-content-wrapper {
+  background: #0a0a0a !important;
+  border-radius: 20px !important;
+  color: #f5f5f5 !important;
+  border: 1px solid rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+}
+
+.custom-popup .leaflet-popup-tip {
+  background: #0a0a0a !important;
+}
